@@ -4296,7 +4296,12 @@ global.THREE=__THREE;
         prevHandbrake: 0,
         inertiaDriftTimer: 0,
         inertiaToastCooldown: 0,
-        csAssist: 0
+        csAssist: 0,
+        longAcc: 0,
+        latAcc: 0,
+        weightTransferRatio: 0,
+        alphaF: 0,
+        alphaR: 0
       };
 
       // Controls
@@ -6950,7 +6955,7 @@ global.THREE=__THREE;
         if (isDriftPadMode) {
           car.x = 0; car.z = 0; car.y = 0; car.yaw = 0;
           car.vx = 0; car.vz = 0; car.vy = 0; car.speed = 0; car.forwardSpeed = 0; car.lateralSpeed = 0;
-          car.steerAngle = 0; car.slipAngleDeg = 0; car.isSpinningOut = false; car.isSpinStalled = false; car.spinState = 'none'; car.spinOutTime = 0; car.spinStallTimer = 0; car.spinRelaunchTimer = 0; car.spinGraceTimer = 0; car.spinDecelDir = 1; car.prevSteerIn = 0; car.smoothSteer = 0; car.flickMemDir = 0; car.flickMemTimer = 0; car.inertiaKickCooldown = 0; car.prevHandbrake = 0; car.inertiaDriftTimer = 0; car.inertiaToastCooldown = 0; car.csAssist = 0; car.roll = 0; car.pitch = 0; car.airborne = false;
+          car.steerAngle = 0; car.slipAngleDeg = 0; car.isSpinningOut = false; car.isSpinStalled = false; car.spinState = 'none'; car.spinOutTime = 0; car.spinStallTimer = 0; car.spinRelaunchTimer = 0; car.spinGraceTimer = 0; car.spinDecelDir = 1; car.prevSteerIn = 0; car.smoothSteer = 0; car.flickMemDir = 0; car.flickMemTimer = 0; car.inertiaKickCooldown = 0; car.prevHandbrake = 0; car.inertiaDriftTimer = 0; car.inertiaToastCooldown = 0; car.csAssist = 0; car.longAcc = 0; car.latAcc = 0; car.weightTransferRatio = 0; car.alphaF = 0; car.alphaR = 0; car.roll = 0; car.pitch = 0; car.airborne = false;
           syncCarMesh(); return;
         }
         if (isArenaMode) {
@@ -6991,6 +6996,11 @@ global.THREE=__THREE;
         car.inertiaDriftTimer = 0;
         car.inertiaToastCooldown = 0;
         car.csAssist = 0;
+        car.longAcc = 0;
+        car.latAcc = 0;
+        car.weightTransferRatio = 0;
+        car.alphaF = 0;
+        car.alphaR = 0;
         carAirY = 0; carVy = 0; carSuspDip = 0; carPrevGroundY = car.y; smoothedRiseVel = 0;
         lastSkidL = null;
         lastSkidR = null;
@@ -7224,19 +7234,9 @@ global.THREE=__THREE;
                 car.flickMemDir = Math.sign(steerIn);
                 car.flickMemTimer = 0.35;
               }
-              // Crisp, consistent entry impulse (works identically on keyboard & touch without per-frame spike)
-              if ((car.inertiaKickCooldown || 0) <= 0) {
-                const spdNorm = Math.min(1.25, Math.max(0.5, (vFwd - 10) / 28));
-                const kickLat = (flickReversal ? 2.45 : 1.55) * spdNorm;
-                const kickYaw = (flickReversal ? 0.52 : 0.28) * spdNorm;
-                const maxLatKick = Math.min(9.5, vFwd * 0.44);
-                const targetKickLat = -Math.sign(steerIn) * Math.min(maxLatKick, Math.abs(vLat) + kickLat);
-                vLat += (targetKickLat - vLat) * (flickReversal ? 0.62 : 0.48);
-                car.yawVel += Math.sign(steerIn) * kickYaw;
-                car.inertiaKickCooldown = flickReversal ? 0.32 : 0.38;
-              }
+              car.inertiaKickCooldown = flickReversal ? 0.32 : 0.38;
               if (!wasActive && (car.inertiaToastCooldown || 0) <= 0 && typeof showToast === 'function' && gameState === 'racing') {
-                showToast(flickReversal ? '钟摆甩尾 · 惯性起漂' : '惯性起漂', 1.15);
+                showToast(flickReversal ? '钟摆甩尾 · 重心转移' : '惯性起漂 · 重心转移', 1.15);
                 car.inertiaToastCooldown = 3.2;
               }
             } else if ((car.inertiaDriftTimer || 0) > 0 && absSlipEarly > 9.0 && vFwd > 12.0 && throttle > 0.25) {
@@ -7295,6 +7295,7 @@ global.THREE=__THREE;
         // Suppress engine drive force during Stage 2 ('decel') and Stage 3 ('relaunch' ramp controls speed)
         // so holding 100% throttle NEVER prevents a spin-out from bleeding smoothly down to 0 km/h!
         const effectiveThrottle = (car.spinState === 'decel' || car.spinState === 'relaunch') ? 0 : throttle;
+        const vFwdBeforeLong = vFwd;
 
         if (isManual) {
           const curG = car.gear;
@@ -7352,6 +7353,8 @@ global.THREE=__THREE;
           vFwd *= Math.pow(1 - Math.min(0.9, drag * 0.48), dt);
         }
         vFwd = Math.max(-maxRevSpeed, Math.min(maxFwdSpeed, vFwd));
+        const rawLongAcc = Math.max(-18.0, Math.min(14.0, (vFwd - vFwdBeforeLong) / Math.max(dt, 1e-4)));
+        car.longAcc = (car.longAcc || 0) + (rawLongAcc - (car.longAcc || 0)) * (1 - Math.exp(-12.0 * dt));
 
         // Track surface check (keep Drift Pad & Arena firmly on asphalt; never sample hidden rally spline)
         if (isDriftPadMode || isArenaMode) {
@@ -7480,25 +7483,103 @@ global.THREE=__THREE;
         const nRightZ = -Math.sin(car.yaw);
         const projFwd = car.vx * nFwdX + car.vz * nFwdZ;
         const projLat = car.vx * nRightX + car.vz * nRightZ;
-        const slipTransfer = 0.62;
+        const slipTransfer = (car.spinState === 'decel' || car.spinState === 'relaunch' || spinOutActive) ? 0.62 : 0.45;
         vFwd = vFwd + (projFwd - vFwd) * slipTransfer;
         vLat = vLat + (projLat - vLat) * slipTransfer;
 
-        // Tire μ strongly separates lateral cornering grip, drift angle, breakaway & recovery
+        // Dynamic Weight-Transfer + Simplified Pacejka Magic Formula Tire Model (2-substep bicycle solver)
         const baseLatGrip = 8.4 * Math.pow(effMu, 1.85);
         let targetLatGrip = baseLatGrip;
-        if (handbrake) {
-          targetLatGrip = 1.65 * Math.pow(effMu, 1.65);
-        } else if ((car.inertiaDriftTimer || 0) > 0 && !isBumperHitEarly && (car.hitGraceTimer || 0) <= 0 && !spinLockedEarly) {
-          const inertiaBlend = Math.min(1, car.inertiaDriftTimer / 0.55);
-          const smoothInertia = inertiaBlend * inertiaBlend * (3 - 2 * inertiaBlend);
-          const driftFloor = (throttle > 0.25 ? 2.15 : 2.55) * Math.pow(effMu, 1.55);
-          targetLatGrip = baseLatGrip + (driftFloor - baseLatGrip) * smoothInertia;
-        } else if (Math.abs(steerEff) > 0.42 && Math.abs(vFwd) > (10.0 + effMu * 5.0)) {
-          targetLatGrip = 4.15 * Math.pow(effMu, 1.85);
-        } else if (Math.abs(car.slipAngleDeg) > 9) {
-          const slipT = Math.min(1, (Math.abs(car.slipAngleDeg) - 9) / 14);
-          targetLatGrip = baseLatGrip + (5.2 * Math.pow(effMu, 1.75) - baseLatGrip) * slipT;
+        const usePacejkaModel = !isBumperHitEarly && car.spinState !== 'decel' && car.spinState !== 'relaunch' && !spinOutActive && vFwd > 2.2;
+
+        if (usePacejkaModel) {
+          const massKg = 1280;
+          const grav = 9.81;
+          const lf = 1.20;
+          const lr = 1.35;
+          const wheelBase = lf + lr;
+          const hCG = 0.50;
+          const Iz = 2150;
+          const FzFStatic = massKg * grav * (lr / wheelBase);
+          const FzRStatic = massKg * grav * (lf / wheelBase);
+          const dFzLong = Math.max(-0.42 * FzFStatic, Math.min(0.42 * FzRStatic, (massKg * (car.longAcc || 0) * hCG) / wheelBase));
+          // Braking / lift-off (longAcc < 0) shifts load forward -> front bites, rear lightens naturally
+          const FzF = Math.max(0.24 * FzFStatic, FzFStatic - dFzLong);
+          const FzR = Math.max(0.20 * FzRStatic, FzRStatic + dFzLong);
+          car.weightTransferRatio = Math.max(-1, Math.min(1, -dFzLong / (0.42 * FzFStatic)));
+
+          // Suspension stiffness scales tire cornering stiffness slightly (soft = forgiving, stiff = sharp)
+          const suspStiff = activeSusp && typeof activeSusp.rollScale === 'number'
+            ? Math.max(0.90, Math.min(1.16, 1.16 - (activeSusp.rollScale - 0.85) * 0.35))
+            : 1.0;
+
+          // Rear friction circle budget: handbrake locks rear longitudinal slip; throttle mid-slide consumes rear grip
+          const slipRatioNow = Math.min(1, Math.abs(car.slipAngleDeg || 0) / 30);
+          let rearGripBudget = 1.0;
+          if (handbrake) {
+            rearGripBudget = 0.44;
+          } else if (throttle > 0.25 && slipRatioNow > 0.16) {
+            rearGripBudget = 0.86 - 0.18 * slipRatioNow;
+          } else if ((car.inertiaDriftTimer || 0) > 0 && !handbrake) {
+            const inertiaT = Math.min(1, car.inertiaDriftTimer / 0.55);
+            rearGripBudget = 1.0 - 0.16 * inertiaT;
+          }
+
+          const Bf = 8.4 * suspStiff;
+          const Cf = 1.38;
+          const Df = FzF * effMu * 1.14;
+          const Br = 7.6 * suspStiff;
+          const Cr = 1.42;
+          const Dr = FzR * effMu * rearGripBudget;
+          const steerRad = Math.max(-0.55, Math.min(0.55, effectiveSteerCurve * maxSteer));
+          const cosSteer = Math.cos(steerRad);
+          const subSteps = 2;
+          const subDt = dt / subSteps;
+          let sumLatAcc = 0;
+
+          for (let s = 0; s < subSteps; s++) {
+            const vDen = Math.max(2.6, Math.abs(vFwd));
+            const alphaF = Math.atan2(vLat + car.yawVel * lf, vDen) - steerRad;
+            const alphaR = Math.atan2(vLat - car.yawVel * lr, vDen);
+            car.alphaF = alphaF;
+            car.alphaR = alphaR;
+
+            const FyF = -Df * Math.sin(Cf * Math.atan(Bf * alphaF));
+            const FyR = -Dr * Math.sin(Cr * Math.atan(Br * alphaR));
+
+            // Tire lateral force + centripetal term (in right-handed basis where +yawVel rotates nose toward +right)
+            const tireLatAcc = (FyF * cosSteer + FyR) / massKg;
+            const dvLat = tireLatAcc - car.yawVel * vFwd * 0.22;
+            const yawAcc = (lf * FyF * cosSteer - lr * FyR) / Iz;
+
+            vLat += dvLat * subDt;
+            car.yawVel += yawAcc * subDt * 0.68;
+            // Gentle safety damping only at extreme angular speeds so arcade controllability stays crisp
+            car.yawVel = Math.max(-4.5, Math.min(4.5, car.yawVel));
+            sumLatAcc += tireLatAcc;
+          }
+          const avgLatAcc = sumLatAcc / subSteps;
+          car.latAcc = (car.latAcc || 0) + (Math.max(-18, Math.min(18, avgLatAcc)) - (car.latAcc || 0)) * (1 - Math.exp(-12.0 * dt));
+
+          // Keep subtle stabilization at near-zero steering when completely straightened out
+          if (Math.abs(steerEff) < 0.04 && Math.abs(vLat) < 0.6 && !handbrake) {
+            vLat *= Math.exp(-6.0 * dt);
+          }
+          // Derive equivalent lateral grip metric for existing HUD/audio/effects
+          targetLatGrip = handbrake ? (1.65 * Math.pow(effMu, 1.65)) : Math.max(1.8, baseLatGrip * rearGripBudget * (1 - 0.35 * slipRatioNow));
+        } else {
+          car.latAcc = (car.latAcc || 0) * Math.exp(-10.0 * dt);
+          car.weightTransferRatio = (car.weightTransferRatio || 0) * Math.exp(-8.0 * dt);
+          car.alphaF = 0;
+          car.alphaR = 0;
+          if (handbrake) {
+            targetLatGrip = 1.65 * Math.pow(effMu, 1.65);
+          } else if (Math.abs(steerEff) > 0.42 && Math.abs(vFwd) > (10.0 + effMu * 5.0)) {
+            targetLatGrip = 4.15 * Math.pow(effMu, 1.85);
+          } else if (Math.abs(car.slipAngleDeg) > 9) {
+            const slipT = Math.min(1, (Math.abs(car.slipAngleDeg) - 9) / 14);
+            targetLatGrip = baseLatGrip + (5.2 * Math.pow(effMu, 1.75) - baseLatGrip) * slipT;
+          }
         }
 
         if (car.spinState === 'decel') {
@@ -7578,13 +7659,8 @@ global.THREE=__THREE;
         const gripLerpRate = (spinOutActive || car.spinState === 'decel') ? 14.0 : (targetLatGrip < car.currentLatGrip ? 10.2 : (2.15 + effMu * 1.65));
         car.currentLatGrip += (targetLatGrip - car.currentLatGrip) * (1 - Math.exp(-gripLerpRate * dt));
 
-        if (car.spinState !== 'decel' && car.spinState !== 'relaunch') {
+        if (!usePacejkaModel && car.spinState !== 'decel' && car.spinState !== 'relaunch') {
           vLat *= Math.exp(-car.currentLatGrip * dt);
-        }
-
-        // Lower μ = easier rear slip kick on handbrake or aggressive corner entry
-        if (handbrake && Math.abs(steerIn) > 0 && Math.abs(vFwd) > 8.0) {
-          vLat += -steerIn * Math.max(0.5, 4.6 - effMu * 2.5) * dt;
         }
 
         // Convert back to world velocity
@@ -7704,8 +7780,8 @@ global.THREE=__THREE;
         } else if (isArenaMode) {
           // Flat wide-open arena surface
           car.y += (0 - car.y) * Math.min(1, dt * 14);
-          const targetPitch = brake ? 0.032 : throttle ? -0.022 : 0;
-          const targetRoll = Math.max(-0.11, Math.min(0.11, vLat * 0.0085 + steerIn * -0.03));
+          const targetPitch = Math.max(-0.045, Math.min(0.055, -(car.longAcc || 0) * 0.0034));
+          const targetRoll = Math.max(-0.13, Math.min(0.13, (car.latAcc || 0) * 0.0052 + vLat * 0.0045));
           car.pitch += (targetPitch - car.pitch) * Math.min(1, dt * 9);
           car.roll += (targetRoll - car.roll) * Math.min(1, dt * 9);
           car.wheelSpin += (vFwd / 0.39) * dt;
@@ -7838,8 +7914,8 @@ global.THREE=__THREE;
           carSuspDip *= Math.exp(-activeSusp.damp * dt);
 
           const dotFwd = nFwdX * roadCont.tx + nFwdZ * roadCont.tz;
-          const targetPitch = -slope * dotFwd + (brake ? 0.032 : throttle ? -0.022 : 0) * activeSusp.pitchScale;
-          let targetRoll = Math.max(-0.14, Math.min(0.14, (vLat * 0.0085 + steerIn * -0.03) * activeSusp.rollScale));
+          const targetPitch = -slope * dotFwd + Math.max(-0.048, Math.min(0.058, -(car.longAcc || 0) * 0.0036)) * activeSusp.pitchScale;
+          let targetRoll = Math.max(-0.16, Math.min(0.16, ((car.latAcc || 0) * 0.0055 + vLat * 0.0045) * activeSusp.rollScale));
           if (car.spinState === 'oversteer') {
             const rollDir = car.spinDecelDir || 1;
             targetRoll = Math.max(-0.34, Math.min(0.34, rollDir * 0.30 * activeSusp.rollScale));
