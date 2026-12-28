@@ -9560,12 +9560,6 @@ global.THREE=__THREE;
 
         const btnStartTut = document.getElementById('btn-start-tutorial');
         const btnStartSetTop = document.getElementById('btn-start-settings-top');
-        if (btnStartVersion) btnStartVersion.addEventListener('click', () => {
-          if (startOverlayStep === 'version' || startOverlayStep === 'history') { setStartOverlayStep(prevStartStep); return; }
-          setStartOverlayStep('version');
-        });
-        if (btnViewHistory) btnViewHistory.addEventListener('click', () => setStartOverlayStep('history'));
-        if (btnBackLatest) btnBackLatest.addEventListener('click', () => setStartOverlayStep('version'));
         if (btnStartTut) btnStartTut.addEventListener('click', openTutorial);
         if (btnStartSetTop) btnStartSetTop.addEventListener('click', openSettings);
 
