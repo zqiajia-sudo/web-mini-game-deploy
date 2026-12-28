@@ -808,6 +808,365 @@
     .landing-cta:active {
       transform: scale(0.97);
     }
+    /* Redesigned Start Overlay Topbar & 2-Step Mode -> Map Selector (dark dusk glassmorphic) */
+    #start-overlay {
+      padding-top: 66px;
+    }
+    .start-topbar {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      z-index: 35;
+      pointer-events: none;
+    }
+    .ver-panel-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .ver-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde68a;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+    }
+    .ver-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 46vh;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin: 6px 0 12px;
+    }
+    .ver-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      text-align: left;
+    }
+    .ver-item-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ver-item-stage {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .ver-item p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: rgba(226, 232, 240, 0.82);
+    }
+    .ver-num-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(255, 255, 255, 0.055);
+      color: #f8fafc;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .ver-num-card:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.58);
+      transform: translateY(-1px);
+    }
+    .ver-num-card:active { transform: scale(0.985); }
+    .ver-num-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ver-num-code {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fde68a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .ver-num-sub {
+      font-size: 11.5px;
+      color: rgba(203, 213, 225, 0.78);
+    }
+    .ver-num-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .ver-date-pill {
+      font-size: 11px;
+      color: rgba(148, 163, 184, 0.9);
+      margin-left: auto;
+    }
+    .ver-footer {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .ver-history-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      background: rgba(14, 165, 233, 0.16);
+      color: #7dd3fc;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .ver-history-btn:hover {
+      background: rgba(14, 165, 233, 0.28);
+      border-color: rgba(125, 211, 252, 0.78);
+    }
+    .ver-history-btn:active { transform: scale(0.96); }
+    @media (max-width: 480px) {
+      .start-top-actions { gap: 6px; }
+      .start-top-actions .landing-top-btn { padding: 6px 10px; font-size: 12px; }
+    }
+    .start-ver-badge {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #fde68a;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+    .start-top-actions {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .start-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .start-back-circle {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 18px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.16s, border-color 0.16s, transform 0.1s;
+    }
+    .start-back-circle:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+    .start-back-circle:active { transform: scale(0.95); }
+    .mode-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 12px 0 6px;
+    }
+    .mode-big-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 6px;
+      min-height: 158px;
+      padding: 20px 18px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.78), rgba(15, 23, 42, 0.88));
+      color: #f8fafc;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.14s, border-color 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+    .mode-big-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.72);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(56, 189, 248, 0.25) inset;
+    }
+    .mode-big-card.wrc-btn:hover,
+    .mode-big-card.wrc-btn.active {
+      border-color: rgba(250, 204, 21, 0.78);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(250, 204, 21, 0.22) inset;
+    }
+    .mode-big-card.active {
+      background: linear-gradient(155deg, rgba(30, 58, 95, 0.82), rgba(15, 23, 42, 0.92));
+      border-color: rgba(56, 189, 248, 0.78);
+    }
+    .mode-big-card.wrc-btn.active {
+      background: linear-gradient(155deg, rgba(72, 46, 18, 0.82), rgba(15, 23, 42, 0.92));
+    }
+    .mode-big-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #7dd3fc;
+      text-transform: uppercase;
+    }
+    .mode-big-card.wrc-btn .mode-big-tag { color: #fde047; }
+    .mode-big-title {
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+    .mode-big-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      color: rgba(226, 232, 240, 0.76);
+    }
+    .start-step-hidden { display: none !important; }
+    .map-step-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .map-step-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #f8fafc;
+    }
+    .map-step-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(203, 213, 225, 0.75);
+    }
+
+    /* Tutorial 2-Page Tabs & PC Key Table */
+    .tut-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      margin-bottom: 12px;
+    }
+    .tut-tab {
+      flex: 1;
+      padding: 7px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: rgba(226, 232, 240, 0.72);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tut-tab.active {
+      background: rgba(56, 189, 248, 0.22);
+      color: #7dd3fc;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35) inset;
+    }
+    .tut-page { display: none; }
+    .tut-page.active { display: block; }
+    .tut-key-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .tut-key-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 12.5px;
+      color: #e2e8f0;
+    }
+    .tut-key-cap {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.42);
+      color: #fde68a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tut-key-note {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+    .tut-pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tut-page-ind {
+      font-size: 12px;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+    @media (max-width: 560px) {
+      .mode-cards-grid { grid-template-columns: 1fr; gap: 10px; }
+      .mode-big-card { min-height: 116px; padding: 15px 14px; }
+      .tut-key-grid { grid-template-columns: 1fr; }
+      .start-topbar { top: 10px; left: 10px; right: 10px; }
+    }
+
     .tut-card {
       max-width: 600px;
       max-height: 86vh;
@@ -2189,34 +2548,62 @@
     </div>
   </div>
 
-  <!-- Interactive Tutorial Modal -->
+  <!-- Interactive Tutorial Modal (2 Pages: Gameplay + PC Keybindings) -->
   <div class="overlay hidden" id="tutorial-overlay">
     <div class="card tut-card">
       <div class="settings-header">
         <h2>驾驶教学与玩法说明</h2>
         <button class="settings-close" id="btn-tutorial-close" type="button" aria-label="关闭教学">×</button>
       </div>
-      <div class="tut-grid">
-        <div class="tut-item">
-          <h4>1. 基础驾驶（PC / 触控）</h4>
-          <p>PC：<code>W/↑</code> 油门、<code>S/↓</code> 刹车倒车、<code>A/D</code> 或 <code>←/→</code> 转向、<code>Space</code> 手刹漂移、<code>C</code> 切换视角、<code>R</code> 复位回赛道。手机端可在「设置 → 操作方式」启用触控按键。</p>
+      <div class="tut-tabs" role="tablist">
+        <button class="tut-tab active" id="tut-tab-1" type="button" data-tut-page="1">第 1 页 · 玩法与进阶</button>
+        <button class="tut-tab" id="tut-tab-2" type="button" data-tut-page="2">第 2 页 · 电脑按键</button>
+      </div>
+      <div class="tut-page active" id="tut-page-1">
+        <div class="tut-grid">
+          <div class="tut-item">
+            <h4>1. 基础驾驶（触控 / 桌面）</h4>
+            <p>手机端可在「设置 → 操作方式」启用触控方向盘与踏板；电脑端键盘与鼠标操作表请点击上方「第 2 页 · 电脑按键」查看。</p>
+          </div>
+          <div class="tut-item">
+            <h4>2. 漂移、侧滑角 &gt;45° 与失控物理</h4>
+            <p>入弯点按手刹、重打方向，或高速（&ge;55 km/h）松油门/微刹急打及钟摆反向甩尾均可触发<strong>惯性起漂</strong>。在「设置」中可调节<strong>自动反打方向</strong>（关/弱/强，默认弱）辅助漂移救车，并可切换<strong>失控物理</strong>：<strong>失控刹停</strong>（侧滑超 45° 后减速刹停，再起步 0→30 km/h 抓地力平滑恢复、后轮顺向冒烟）或 <strong>持续漂移</strong>（保留大角度横滑救车手感）。</p>
+          </div>
+          <div class="tut-item">
+            <h4>3. 12 档变速箱终传比 &amp; 扭矩 / 马力</h4>
+            <p>发动机按真实 <code>扭矩曲线 × RPM × 齿轮比 × 终传比</code> 驱动车轮。在「改装 → 变速箱终传比」调节 1–12 档：<strong>1 档极致扭矩</strong>（起步暴躁、极速较低），<strong>12 档极致速度</strong>（极速更高、低转扭矩较柔）。</p>
+          </div>
+          <div class="tut-item">
+            <h4>4. 轮胎抓地力 μ 改装</h4>
+            <p>柏油抓地力：<code>公路半热熔 1.25 &gt; 全地形钉胎 1.10 &gt; WRC 0.95 &gt; 硬质漂移胎 0.65</code>；砂石路面由 <strong>全地形钉胎</strong> 占优。练甩尾推荐换漂移胎去漂移练车场。</p>
+          </div>
+          <div class="tut-item">
+            <h4>5. 碰碰车·真 道具箱与局域网联机</h4>
+            <p>支持单人 AI（可选人数）或局域网联机混战。场内道具箱每 8 秒刷新：氮气冲撞、能量护盾、地雷与维修扳手。联机运行 <code>lan_server.py</code> 即可。</p>
+          </div>
         </div>
-        <div class="tut-item">
-          <h4>2. 漂移、侧滑角 &gt;45° 与失控物理</h4>
-          <p>入弯点按手刹或重打方向即可起漂。在「设置 → 失控物理」中可切换：<strong>失控刹停</strong>（侧滑超 45° 后减速刹停，再起步 0→30 km/h 抓地力平滑恢复、后轮顺向冒烟）或 <strong>持续漂移</strong>（保留大角度横滑救车手感）。</p>
+      </div>
+      <div class="tut-page" id="tut-page-2">
+        <div class="tut-key-grid">
+          <div class="tut-key-row"><span>油门加速</span><span class="tut-key-cap">W / ↑</span></div>
+          <div class="tut-key-row"><span>刹车 / 倒车</span><span class="tut-key-cap">S / ↓</span></div>
+          <div class="tut-key-row"><span>左转 / 右转</span><span class="tut-key-cap">A / D · ← / →</span></div>
+          <div class="tut-key-row"><span>手刹漂移 / 用道具</span><span class="tut-key-cap">Space</span></div>
+          <div class="tut-key-row"><span>手动挡升挡</span><span class="tut-key-cap">E / Shift</span></div>
+          <div class="tut-key-row"><span>手动挡降挡</span><span class="tut-key-cap">Q / Z</span></div>
+          <div class="tut-key-row"><span>切换视角</span><span class="tut-key-cap">C</span></div>
+          <div class="tut-key-row"><span>复位至赛道中央</span><span class="tut-key-cap">R</span></div>
+          <div class="tut-key-row"><span>追尾 / 座舱环视</span><span class="tut-key-cap">鼠标拖动空白处</span></div>
+          <div class="tut-key-row"><span>视角一键回正</span><span class="tut-key-cap">鼠标双击空白处</span></div>
         </div>
-        <div class="tut-item">
-          <h4>3. 12 档变速箱终传比 &amp; 扭矩 / 马力</h4>
-          <p>发动机按真实 <code>扭矩曲线 × RPM × 齿轮比 × 终传比</code> 驱动车轮。在「改装 → 变速箱终传比」调节 1–12 档：<strong>1 档极致扭矩</strong>（起步暴躁、极速较低），<strong>12 档极致速度</strong>（极速更高、低转扭矩较柔）。</p>
+        <div class="tut-key-note">
+          以上为当前代码实际绑定的全部键鼠操作。说明：<strong>Space</strong> 在「碰碰车·真」持有道具时会优先释放道具；音效开关、设置、改装与锁定视角请通过界面按钮点击操作（暂无键盘快捷键）。
         </div>
-        <div class="tut-item">
-          <h4>4. 轮胎抓地力 μ 改装</h4>
-          <p>柏油抓地力：<code>公路半热熔 1.25 &gt; 全地形钉胎 1.10 &gt; WRC 0.95 &gt; 硬质漂移胎 0.65</code>；砂石路面则由 <strong>全地形钉胎</strong> 占据优势。想练甩尾推荐换漂移胎前往漂移练车场。</p>
-        </div>
-        <div class="tut-item">
-          <h4>5. 碰碰车·真 道具箱与局域网联机</h4>
-          <p>「碰碰车·真」支持 8 车混战（单人 AI 或局域网联机）。场内 4 个道具箱每 8 秒刷新：氮气冲撞、能量护盾、地雷与维修扳手。联机可在模式面板展开 LAN 设置并运行 <code>lan_server.py</code>。</p>
-        </div>
+      </div>
+      <div class="tut-pager">
+        <button class="hud-btn" id="btn-tut-prev" type="button" style="padding:7px 14px;font-size:12.5px;">← 上一页</button>
+        <span class="tut-page-ind" id="tut-page-ind">1 / 2</span>
+        <button class="hud-btn" id="btn-tut-next" type="button" style="padding:7px 14px;font-size:12.5px;">下一页 →</button>
       </div>
       <div class="tut-actions">
         <button class="primary-btn" id="btn-tutorial-driftpad" type="button">进入漂移练车场</button>
@@ -2225,19 +2612,45 @@
     </div>
   </div>
 
-  <!-- Start Overlay (2-Mode Selector) -->
+  <!-- Start Overlay (Sketch Layout: External Topbar + Inside ← Back + 2-Step Mode -> Map) -->
   <div class="overlay hidden" id="start-overlay">
+    <div class="start-topbar">
+      <div class="start-top-actions">
+        <button class="landing-top-btn" id="btn-start-version" type="button">版本</button>
+        <button class="landing-top-btn" id="btn-start-tutorial" type="button">教学</button>
+        <button class="landing-top-btn" id="btn-start-settings-top" type="button">设置</button>
+      </div>
+    </div>
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
-        <div class="badge-wrc" style="margin-bottom:0;">WRC 3D 夜间拉力赛 · 单文件版</div>
-        <button class="back-to-landing-btn" id="btn-back-to-landing" type="button">← 封面</button>
+      <div class="start-card-top">
+        <button class="start-back-circle" id="btn-back-to-landing" type="button" aria-label="返回" title="返回">←</button>
+        <div class="badge-wrc" id="start-step-badge" style="margin-bottom:0;">选择模式 · WRC 3D</div>
       </div>
-      <h1>阿尔卑斯暮色赛段</h1>
-      <p class="subtitle">驾驭 WRC 拉力赛车穿梭于暮色森林弯道，体验可控甩尾漂移与可撞倒路灯物理碰撞反馈。完成 3 圈即可冲线完赛！</p>
-      <div class="mode-pill-switch" id="reg-mode-switch">
-        <button class="mode-seg-btn active" type="button" id="btn-reg-normal" data-reg="casual">休闲娱乐</button>
-        <button class="mode-seg-btn wrc-btn" type="button" id="btn-reg-wrc" data-reg="wrc">WRC 赛事</button>
+
+      <!-- Step 1: Two large side-by-side mode cards -->
+      <div id="mode-select-view">
+        <h1>选择游戏模式</h1>
+        <p class="subtitle">挑选休闲娱乐或 WRC 赛事，进入对应赛道与模式。</p>
+        <div class="mode-cards-grid" id="reg-mode-switch">
+          <button class="mode-big-card active" type="button" id="btn-reg-normal" data-reg="casual">
+            <span class="mode-big-tag">CASUAL · 8 张地图</span>
+            <span class="mode-big-title">休闲娱乐</span>
+            <span class="mode-big-desc">漂移练车场 · 碰碰车撞灯/混战 · 爬山下山 · 宽道爽漂</span>
+          </button>
+          <button class="mode-big-card wrc-btn" type="button" id="btn-reg-wrc" data-reg="wrc">
+            <span class="mode-big-tag">WRC · 7 张地图</span>
+            <span class="mode-big-title">WRC 赛事</span>
+            <span class="mode-big-desc">1:1 蒙扎赛道 · 纽博格林北环 · 专业拉力赛段</span>
+          </button>
+        </div>
       </div>
+
+      <!-- Step 2: Map/Track selector (opened after clicking a mode card) -->
+      <div id="map-select-view" class="start-step-hidden">
+        <div class="map-step-header">
+          <span class="map-step-title" id="map-step-title">休闲娱乐 · 选择赛道</span>
+          <span class="map-step-count" id="map-step-count">8 张地图</span>
+        </div>
       <div class="stage-selector" id="stage-selector">
         <button class="stage-card active" type="button" data-stage="0">
           <div class="sc-code">SS1 · 暮色</div>
@@ -2331,21 +2744,52 @@
           </div>
         </div>
       </div>
-      <div class="controls-grid">
-        <div class="ctrl-item"><span class="key-cap">W / ↑</span> 油门加速</div>
-        <div class="ctrl-item"><span class="key-cap">S / ↓</span> 刹车 / 倒车</div>
-        <div class="ctrl-item"><span class="key-cap">AD / ←→</span> 左右转向</div>
-        <div class="ctrl-item"><span class="key-cap">Space</span> 手刹漂移</div>
-        <div class="ctrl-item"><span class="key-cap">C</span> 切换视角</div>
-        <div class="ctrl-item"><span class="key-cap">R</span> 重置回赛道</div>
+        <div class="tip-strip">路边每盏发光路灯均可物理撞倒——火花飞溅、灯光闪烁熄灭、并计入「撞倒路灯数」!</div>
+        <button class="primary-btn" id="btn-start" type="button">开始比赛</button>
+        <div class="mode-switch-row">
+          <span>当前检测模式：<strong id="detected-mode-label">桌面键盘</strong></span>
+          <button class="hud-btn" id="btn-start-mode-toggle" type="button">切换 键盘/触控</button>
+          <button class="hud-btn" id="btn-start-garage" type="button">改装</button>
+          <button class="hud-btn" id="btn-start-settings" type="button">设置</button>
+        </div>
       </div>
-      <div class="tip-strip">路边每盏发光路灯均可物理撞倒——火花飞溅、灯光闪烁熄灭、并计入「撞倒路灯数」!</div>
-      <button class="primary-btn" id="btn-start" type="button">开始比赛</button>
-      <div class="mode-switch-row">
-        <span>当前检测模式：<strong id="detected-mode-label">桌面键盘</strong></span>
-        <button class="hud-btn" id="btn-start-mode-toggle" type="button">切换 键盘/触控</button>
-        <button class="hud-btn" id="btn-start-garage" type="button">改装</button>
-        <button class="hud-btn" id="btn-start-settings" type="button">设置</button>
+
+      <!-- Step 3: Latest Version view (rendered from VERSION_HISTORY[0]) -->
+      <div id="version-latest-view" class="start-step-hidden">
+        <div class="ver-panel-head">
+          <h1 id="ver-latest-title" style="margin:0;font-size:21px;">最新版本</h1>
+          <span class="ver-tag-pill" id="ver-latest-badge">v0.1.0</span>
+          <span class="ver-date-pill" id="ver-latest-date"></span>
+        </div>
+        <div class="ver-list" id="ver-latest-list"></div>
+        <div class="ver-footer">
+          <button class="ver-history-btn" id="btn-view-history" type="button">查看历史版本</button>
+        </div>
+      </div>
+
+      <!-- Step 4: History Version list view (clickable x.x.x cards) -->
+      <div id="version-history-view" class="start-step-hidden">
+        <div class="ver-panel-head">
+          <h1 style="margin:0;font-size:21px;">历史版本</h1>
+          <span class="ver-tag-pill" id="ver-history-count">共 1 个版本</span>
+        </div>
+        <div class="ver-list" id="ver-history-list"></div>
+        <div class="ver-footer">
+          <button class="ver-history-btn" id="btn-back-latest" type="button">返回最新版本</button>
+        </div>
+      </div>
+
+      <!-- Step 5: Selected Version detail view -->
+      <div id="version-detail-view" class="start-step-hidden">
+        <div class="ver-panel-head">
+          <h1 id="ver-detail-title" style="margin:0;font-size:21px;">版本详情</h1>
+          <span class="ver-tag-pill" id="ver-detail-badge"></span>
+          <span class="ver-date-pill" id="ver-detail-date"></span>
+        </div>
+        <div class="ver-list" id="ver-detail-list"></div>
+        <div class="ver-footer">
+          <button class="ver-history-btn" id="btn-detail-back-list" type="button">返回版本列表</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2567,6 +3011,18 @@
         <div class="pill-row" id="set-spin-pills">
           <button class="opt-pill" type="button" data-spin="stall">失控刹停</button>
           <button class="opt-pill" type="button" data-spin="drift">持续漂移</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <div class="setting-label">
+          <span>自动反打方向</span>
+          <span class="setting-hint" id="set-cs-hint">轻度辅助回正，保留漂移手感</span>
+        </div>
+        <div class="pill-row" id="set-cs-pills">
+          <button class="opt-pill" type="button" data-cs="off">关</button>
+          <button class="opt-pill" type="button" data-cs="weak">弱</button>
+          <button class="opt-pill" type="button" data-cs="strong">强</button>
         </div>
       </div>
 
@@ -3273,6 +3729,7 @@ global.THREE=__THREE;
       const SETTINGS_KEY = 'wrc_rally_settings_v1';
       let userSettings = {
         spinMode: 'stall',
+        counterSteer: 'weak', // 'off' | 'weak' | 'strong'
         defaultCamId: 'chase',
         steerMode: 'rotate', // 'rotate' | 'drag'
         inputMode: 'auto',   // 'auto' | 'touch' | 'keyboard'
@@ -3512,6 +3969,7 @@ global.THREE=__THREE;
               if (['default', 'high'].includes(parsed.quality)) userSettings.quality = parsed.quality;
               if (['auto', 'manual'].includes(parsed.transmission)) userSettings.transmission = parsed.transmission;
               if (['stall', 'drift'].includes(parsed.spinMode)) userSettings.spinMode = parsed.spinMode;
+              if (['off', 'weak', 'strong'].includes(parsed.counterSteer)) userSettings.counterSteer = parsed.counterSteer;
               if (['3', '10', 'endless'].includes(String(parsed.raceLength))) userSettings.raceLength = String(parsed.raceLength);
             }
           }
@@ -3662,6 +4120,13 @@ global.THREE=__THREE;
         showToast(c === 0 ? '碰碰车人机：0 人（仅单人练手）' : `碰碰车人机：${c} 人（共 ${c + 1} 车）`, 1.3);
       }
 
+      function setCounterSteer(mode) {
+        userSettings.counterSteer = (mode === 'off' || mode === 'strong') ? mode : 'weak';
+        if (typeof car !== 'undefined') car.csAssist = 0;
+        saveSettings();
+        syncSettingsUI();
+      }
+
       function setSpinMode(mode) {
         userSettings.spinMode = mode === 'drift' ? 'drift' : 'stall';
         // Reset active spin state cleanly when toggling mid-run so car never gets stuck
@@ -3750,6 +4215,14 @@ global.THREE=__THREE;
         if (sHint) {
           sHint.textContent = curSpinMode === 'drift' ? '超45°保留油门 · 自由大角连漂' : '超45°甩尾减速归零后缓慢起步';
         }
+        const curCsMode = (userSettings.counterSteer === 'off' || userSettings.counterSteer === 'strong') ? userSettings.counterSteer : 'weak';
+        document.querySelectorAll('#set-cs-pills .opt-pill').forEach((b) => {
+          b.classList.toggle('active', b.dataset.cs === curCsMode);
+        });
+        const csHint = document.getElementById('set-cs-hint');
+        if (csHint) {
+          csHint.textContent = curCsMode === 'off' ? '纯手动控车，无自动反打' : (curCsMode === 'strong' ? '强力辅助反打，大幅抑制失控打转' : '轻度辅助回正，保留漂移手感');
+        }
         const tHint = document.getElementById('set-trans-hint');
         if (tHint) {
           tHint.textContent = userSettings.transmission === 'manual' ? '序列式手动挡（自动离合 · E/Q）' : '自动换挡';
@@ -3814,7 +4287,16 @@ global.THREE=__THREE;
         hitGraceTimer: 0,
         lastHitVx: 0,
         lastHitVz: 0,
-        wallCooldown: 0
+        wallCooldown: 0,
+        prevSteerIn: 0,
+        smoothSteer: 0,
+        flickMemDir: 0,
+        flickMemTimer: 0,
+        inertiaKickCooldown: 0,
+        prevHandbrake: 0,
+        inertiaDriftTimer: 0,
+        inertiaToastCooldown: 0,
+        csAssist: 0
       };
 
       // Controls
@@ -6468,7 +6950,7 @@ global.THREE=__THREE;
         if (isDriftPadMode) {
           car.x = 0; car.z = 0; car.y = 0; car.yaw = 0;
           car.vx = 0; car.vz = 0; car.vy = 0; car.speed = 0; car.forwardSpeed = 0; car.lateralSpeed = 0;
-          car.steerAngle = 0; car.slipAngleDeg = 0; car.isSpinningOut = false; car.isSpinStalled = false; car.spinState = 'none'; car.spinOutTime = 0; car.spinStallTimer = 0; car.spinRelaunchTimer = 0; car.spinGraceTimer = 0; car.spinDecelDir = 1; car.roll = 0; car.pitch = 0; car.airborne = false;
+          car.steerAngle = 0; car.slipAngleDeg = 0; car.isSpinningOut = false; car.isSpinStalled = false; car.spinState = 'none'; car.spinOutTime = 0; car.spinStallTimer = 0; car.spinRelaunchTimer = 0; car.spinGraceTimer = 0; car.spinDecelDir = 1; car.prevSteerIn = 0; car.smoothSteer = 0; car.flickMemDir = 0; car.flickMemTimer = 0; car.inertiaKickCooldown = 0; car.prevHandbrake = 0; car.inertiaDriftTimer = 0; car.inertiaToastCooldown = 0; car.csAssist = 0; car.roll = 0; car.pitch = 0; car.airborne = false;
           syncCarMesh(); return;
         }
         if (isArenaMode) {
@@ -6500,6 +6982,15 @@ global.THREE=__THREE;
         car.rpm = 0;
         car.isDrifting = false;
         car.isBraking = false;
+        car.prevSteerIn = 0;
+        car.smoothSteer = 0;
+        car.flickMemDir = 0;
+        car.flickMemTimer = 0;
+        car.inertiaKickCooldown = 0;
+        car.prevHandbrake = 0;
+        car.inertiaDriftTimer = 0;
+        car.inertiaToastCooldown = 0;
+        car.csAssist = 0;
         carAirY = 0; carVy = 0; carSuspDip = 0; carPrevGroundY = car.y; smoothedRiseVel = 0;
         lastSkidL = null;
         lastSkidR = null;
@@ -6672,10 +7163,117 @@ global.THREE=__THREE;
         // Refined speed-sensitive steering: crisp low/mid turn-in, calm high-speed stability (180+ km/h)
         const speedAbs = Math.hypot(car.vx, car.vz);
         const highSpdFade = Math.min(1, Math.max(0, (speedAbs - 10) / 52));
-        const maxSteer = 0.58 - highSpdFade * 0.28;
-        const steerCurve = Math.sign(steerIn) * Math.pow(Math.abs(steerIn), 1.12);
-        const targetSteer = steerCurve * maxSteer;
-        const steerResp = 13.5 - highSpdFade * 4.0;
+        const maxSteer = 0.58 - highSpdFade * 0.27;
+        const usingTouchSteer = Math.abs(touchInput.steer) > 0.001;
+        if (usingTouchSteer) {
+          car.smoothSteer = (car.smoothSteer || 0) + (steerIn - (car.smoothSteer || 0)) * (1 - Math.exp(-22.0 * dt));
+        } else {
+          // Asymmetric keyboard smoothing: nimble return-to-center & counter-steer reversal, silky turn-in
+          const curSs = car.smoothSteer || 0;
+          const isReturning = Math.abs(steerIn) < Math.abs(curSs);
+          const isReversing = steerIn * curSs < -0.01;
+          const ssRate = isReversing ? 16.5 : (isReturning ? (15.5 - highSpdFade * 2.5) : (11.2 - highSpdFade * 2.2));
+          car.smoothSteer = curSs + (steerIn - curSs) * (1 - Math.exp(-ssRate * dt));
+          if (Math.abs(steerIn) < 0.001 && Math.abs(car.smoothSteer) < 0.004) car.smoothSteer = 0;
+        }
+        const steerEff = car.smoothSteer;
+        const steerCurve = Math.sign(steerEff) * Math.pow(Math.abs(steerEff), 1.18);
+
+        // Inertia Drift (lift-off/trail-brake turn-in, Scandinavian flick & handbrake handoff) + Smooth Auto Counter-Steer
+        const isBumperHitEarly = (isArenaMode || isDerbyMode) && ((car.hitGraceTimer || 0) > 0 || car.crashCooldown > 0.15);
+        const spinLockedEarly = (car.spinState === 'decel' || car.spinState === 'relaunch');
+        const steerDelta = steerIn - (car.prevSteerIn || 0);
+        car.prevSteerIn = steerIn;
+        const steerRate = steerDelta / Math.max(dt, 1e-4);
+        if ((car.inertiaDriftTimer || 0) > 0) car.inertiaDriftTimer = Math.max(0, car.inertiaDriftTimer - dt);
+        if ((car.inertiaToastCooldown || 0) > 0) car.inertiaToastCooldown = Math.max(0, car.inertiaToastCooldown - dt);
+        if ((car.inertiaKickCooldown || 0) > 0) car.inertiaKickCooldown = Math.max(0, car.inertiaKickCooldown - dt);
+
+        // Remember recent steering direction so Scandinavian flick works cleanly even through center (0)
+        if ((car.flickMemTimer || 0) > 0) car.flickMemTimer = Math.max(0, car.flickMemTimer - dt);
+        if (Math.abs(steerIn) > 0.35) {
+          const curDir = Math.sign(steerIn);
+          if (curDir !== (car.flickMemDir || 0) && (car.flickMemTimer || 0) <= 0) {
+            car.flickMemDir = curDir;
+          }
+          if (curDir === (car.flickMemDir || 0)) {
+            car.flickMemTimer = 0.42;
+          }
+        }
+
+        const absSlipEarly = Math.abs(car.slipAngleDeg || 0);
+        const justReleasedHb = (car.prevHandbrake || 0) > 0 && !handbrake;
+        car.prevHandbrake = handbrake;
+
+        if (!isBumperHitEarly && (car.hitGraceTimer || 0) <= 0 && !spinLockedEarly) {
+          // Seamless handbrake -> powered inertia drift handoff (no sudden grip snap when releasing Space)
+          if (justReleasedHb && vFwd > 11.0 && absSlipEarly > 7.5) {
+            car.inertiaDriftTimer = Math.max(car.inertiaDriftTimer || 0, 0.78);
+          }
+
+          if (!handbrake && vFwd > 13.9) {
+            const liftOffTurnIn = (throttle < 0.22 || brake > 0.08) && Math.abs(steerIn) > 0.45 && (Math.abs(steerEff) > 0.28 || Math.abs(steerRate) > 1.0);
+            const flickAcrossCenter = Math.abs(steerIn) > 0.40 && (car.flickMemTimer || 0) > 0 && Math.sign(steerIn) === -(car.flickMemDir || 0) && Math.abs(car.yawVel) > 0.14;
+            const flickFast = Math.abs(steerIn) > 0.42 && Math.abs(steerRate) > 2.8 && (steerIn * car.yawVel < -0.15 || steerRate * car.yawVel < -0.8);
+            const flickReversal = flickAcrossCenter || flickFast;
+
+            if (liftOffTurnIn || flickReversal) {
+              const wasActive = (car.inertiaDriftTimer || 0) > 0.15;
+              car.inertiaDriftTimer = Math.max(car.inertiaDriftTimer || 0, flickReversal ? 1.25 : 0.95);
+              if (flickReversal) {
+                car.flickMemDir = Math.sign(steerIn);
+                car.flickMemTimer = 0.35;
+              }
+              // Crisp, consistent entry impulse (works identically on keyboard & touch without per-frame spike)
+              if ((car.inertiaKickCooldown || 0) <= 0) {
+                const spdNorm = Math.min(1.25, Math.max(0.5, (vFwd - 10) / 28));
+                const kickLat = (flickReversal ? 2.45 : 1.55) * spdNorm;
+                const kickYaw = (flickReversal ? 0.52 : 0.28) * spdNorm;
+                const maxLatKick = Math.min(9.5, vFwd * 0.44);
+                const targetKickLat = -Math.sign(steerIn) * Math.min(maxLatKick, Math.abs(vLat) + kickLat);
+                vLat += (targetKickLat - vLat) * (flickReversal ? 0.62 : 0.48);
+                car.yawVel += Math.sign(steerIn) * kickYaw;
+                car.inertiaKickCooldown = flickReversal ? 0.32 : 0.38;
+              }
+              if (!wasActive && (car.inertiaToastCooldown || 0) <= 0 && typeof showToast === 'function' && gameState === 'racing') {
+                showToast(flickReversal ? '钟摆甩尾 · 惯性起漂' : '惯性起漂', 1.15);
+                car.inertiaToastCooldown = 3.2;
+              }
+            } else if ((car.inertiaDriftTimer || 0) > 0 && absSlipEarly > 9.0 && vFwd > 12.0 && throttle > 0.25) {
+              // Keep sweeping power-on slides alive instead of snapping out mid-corner
+              car.inertiaDriftTimer = Math.max(car.inertiaDriftTimer, 0.42);
+            } else if (absSlipEarly < 6.5 && Math.abs(steerIn) < 0.15) {
+              // Clean, fast recovery when player straightens the car out
+              car.inertiaDriftTimer = Math.max(0, (car.inertiaDriftTimer || 0) - dt * 2.4);
+            }
+          }
+        } else {
+          car.inertiaDriftTimer = 0;
+          car.flickMemTimer = 0;
+        }
+
+        const csStrength = userSettings.counterSteer === 'strong' ? 0.78 : (userSettings.counterSteer === 'off' ? 0 : 0.42);
+        const curSlipRadEarly = (speedAbs > 3.5 && Math.abs(vFwd) > 0.5) ? Math.atan2(vLat, Math.max(2.0, Math.abs(vFwd))) : 0;
+        const canAutoCs = csStrength > 0 && !isBumperHitEarly && (car.hitGraceTimer || 0) <= 0 && !spinLockedEarly && vFwd > 6.94 && absSlipEarly > 6.0;
+        if (canAutoCs) {
+          // Smoothstep ramp from 6° to 15° eliminates threshold jitter
+          const csT = Math.max(0, Math.min(1, (absSlipEarly - 6.0) / 9.0));
+          const csRamp = csT * csT * (3 - 2 * csT);
+          let rawCs = Math.max(-1, Math.min(1, curSlipRadEarly * 1.55 * csStrength * csRamp));
+          // Blend gently when player is already counter-steering manually so we never double-stack & snap straight
+          if (steerEff * rawCs > 0.05) {
+            rawCs *= Math.max(0.28, 1.0 - Math.abs(steerEff) * 0.65);
+          }
+          car.csAssist = (car.csAssist || 0) + (rawCs - (car.csAssist || 0)) * (1 - Math.exp(-9.5 * dt));
+        } else {
+          car.csAssist = (car.csAssist || 0) * Math.exp(-11.0 * dt);
+          if (Math.abs(car.csAssist) < 0.001) car.csAssist = 0;
+        }
+
+        const effectiveSteerCurve = Math.max(-1.05, Math.min(1.05, steerCurve + (car.csAssist || 0)));
+        const visualSteerCurve = Math.max(-1.05, Math.min(1.05, steerCurve + (car.csAssist || 0) * 0.90));
+        const targetSteer = visualSteerCurve * maxSteer;
+        const steerResp = 14.0 - highSpdFade * 3.8;
         car.steerAngle += (targetSteer - car.steerAngle) * (1 - Math.exp(-steerResp * dt));
 
         // Active garage tuning stats (Tire mu, Engine power, Suspension feel)
@@ -6742,9 +7340,10 @@ global.THREE=__THREE;
         if (handbrake) {
           // Gentle handbrake drag preserves rally momentum while kicking the rear out
           vFwd *= Math.pow(0.82, dt);
-        } else if (effectiveThrottle && Math.abs(car.slipAngleDeg) > 12 && vFwd > 8) {
+        } else if (effectiveThrottle && Math.abs(car.slipAngleDeg) > 10 && vFwd > 8) {
           // AWD rally forward thrust mid-drift so sweeping slides feel fast & punchy
-          vFwd += (4.8 + effMu * 1.4) * dt;
+          const driftThrust = (car.inertiaDriftTimer || 0) > 0 ? (5.3 + effMu * 1.45) : (4.8 + effMu * 1.4);
+          vFwd += driftThrust * dt;
         }
 
         // Aerodynamic & rolling drag (real quadratic F_aero + F_roll already applied under throttle!)
@@ -6773,7 +7372,7 @@ global.THREE=__THREE;
         const muTurnScale = 0.90 + effMu * 0.12;
         const driftYawBoost = handbrake ? (1.28 - effMu * 0.08) : (Math.abs(car.slipAngleDeg) > 14 ? 1.06 : 1.0);
         const highSpdYawScale = 1.0 - Math.min(0.32, Math.max(0, (speedAbs - 22) * 0.0075));
-        const targetYawRate = steerCurve * 2.25 * muTurnScale * speedFactor * driftYawBoost * highSpdYawScale * dirSign;
+        const targetYawRate = effectiveSteerCurve * 2.25 * muTurnScale * speedFactor * driftYawBoost * highSpdYawScale * dirSign;
 
         // Crisp entry & calm planted high-speed stability
         const yawResponsiveness = handbrake ? 6.8 : (8.8 + effMu * 1.6 - highSpdFade * 2.0);
@@ -6886,13 +7485,20 @@ global.THREE=__THREE;
         vLat = vLat + (projLat - vLat) * slipTransfer;
 
         // Tire μ strongly separates lateral cornering grip, drift angle, breakaway & recovery
-        let targetLatGrip = 8.4 * Math.pow(effMu, 1.85);
+        const baseLatGrip = 8.4 * Math.pow(effMu, 1.85);
+        let targetLatGrip = baseLatGrip;
         if (handbrake) {
           targetLatGrip = 1.65 * Math.pow(effMu, 1.65);
-        } else if (Math.abs(steerIn) > 0.45 && Math.abs(vFwd) > (10.0 + effMu * 5.0)) {
-          targetLatGrip = 4.2 * Math.pow(effMu, 1.85);
-        } else if (Math.abs(car.slipAngleDeg) > 10) {
-          targetLatGrip = 5.6 * Math.pow(effMu, 1.75);
+        } else if ((car.inertiaDriftTimer || 0) > 0 && !isBumperHitEarly && (car.hitGraceTimer || 0) <= 0 && !spinLockedEarly) {
+          const inertiaBlend = Math.min(1, car.inertiaDriftTimer / 0.55);
+          const smoothInertia = inertiaBlend * inertiaBlend * (3 - 2 * inertiaBlend);
+          const driftFloor = (throttle > 0.25 ? 2.15 : 2.55) * Math.pow(effMu, 1.55);
+          targetLatGrip = baseLatGrip + (driftFloor - baseLatGrip) * smoothInertia;
+        } else if (Math.abs(steerEff) > 0.42 && Math.abs(vFwd) > (10.0 + effMu * 5.0)) {
+          targetLatGrip = 4.15 * Math.pow(effMu, 1.85);
+        } else if (Math.abs(car.slipAngleDeg) > 9) {
+          const slipT = Math.min(1, (Math.abs(car.slipAngleDeg) - 9) / 14);
+          targetLatGrip = baseLatGrip + (5.2 * Math.pow(effMu, 1.75) - baseLatGrip) * slipT;
         }
 
         if (car.spinState === 'decel') {
@@ -6969,8 +7575,8 @@ global.THREE=__THREE;
             vLat *= scrub;
           }
         }
-        const gripLerpRate = (spinOutActive || car.spinState === 'decel') ? 14.0 : (targetLatGrip < car.currentLatGrip ? 9.5 : (2.6 + effMu * 1.9));
-        car.currentLatGrip += (targetLatGrip - car.currentLatGrip) * Math.min(1, dt * gripLerpRate);
+        const gripLerpRate = (spinOutActive || car.spinState === 'decel') ? 14.0 : (targetLatGrip < car.currentLatGrip ? 10.2 : (2.15 + effMu * 1.65));
+        car.currentLatGrip += (targetLatGrip - car.currentLatGrip) * (1 - Math.exp(-gripLerpRate * dt));
 
         if (car.spinState !== 'decel' && car.spinState !== 'relaunch') {
           vLat *= Math.exp(-car.currentLatGrip * dt);
@@ -7437,8 +8043,11 @@ global.THREE=__THREE;
         }
 
         const _railOffset = isCirc ? (_wHw + Math.max(1.55, _wRw * 0.55)) : GUARDRAIL_OFFSET;
-        // Visual rail BoxGeometry thickness is 0.10m => inner face is at (_railOffset - 0.05m).
-        const maxLat = Math.max(2.0, _railOffset - 0.05);
+        // Allow a small visual-contact tolerance so the car can reach the visible rail
+        // before the invisible boundary reacts. The rail itself remains solid: the
+        // tolerance only removes the artificial gap caused by conservative hit extents.
+        const GUARDRAIL_CONTACT_TOLERANCE = 0.35;
+        const maxLat = Math.max(2.0, _railOffset - 0.05 + GUARDRAIL_CONTACT_TOLERANCE);
 
         // Rounded bumper extents matching visible chassis & tires so turning/drifting into the rail
         // doesn't trigger early "air wall" scraping far before the car visibly meets the guardrail.
@@ -7839,7 +8448,7 @@ global.THREE=__THREE;
         }
 
         const absAngle = Math.round(Math.abs(car.slipAngleDeg));
-        elAngle.textContent = (car.spinState === 'decel' && car.gear !== -1) ? '甩尾失控 · 减速冒烟' : (car.spinState === 'relaunch' ? '缓慢起步 (<30 km/h)' : (car.spinState === 'oversteer' ? (userSettings.spinMode === 'drift' ? `${absAngle}° 极限漂移` : `${absAngle}° 失控甩尾`) : `${absAngle}°`));
+        elAngle.textContent = (car.spinState === 'decel' && car.gear !== -1) ? '甩尾失控 · 减速冒烟' : (car.spinState === 'relaunch' ? '缓慢起步 (<30 km/h)' : (car.spinState === 'oversteer' ? (userSettings.spinMode === 'drift' ? `${absAngle}° 极限漂移` : `${absAngle}° 失控甩尾`) : (((car.inertiaDriftTimer || 0) > 0 && absAngle >= 10) ? `${absAngle}° 惯性漂移` : `${absAngle}°`)));
         elAngle.className = (car.spinState === 'decel' || car.spinState === 'oversteer' || absAngle > 32) ? 'angle-val extreme' : (car.spinState === 'relaunch' || absAngle > 14) ? 'angle-val hot' : 'angle-val';
 
         if (car.isDrifting && activeDriftScore > 5) {
@@ -8612,10 +9221,148 @@ global.THREE=__THREE;
           showToast(modeMsg, 1.5);
         };
         window.__SET_GAME_MODE__ = setGameMode;
+        // Data-driven version log (prepend new releases at index 0)
+        const VERSION_HISTORY = [
+          {
+            version: '0.1.0',
+            tag: '当前版本 · 首发版本',
+            date: '2026-12-27',
+            title: '首个正式版本',
+            changes: [
+              { label: '界面与教学', text: '按草图重排主窗口：右上角「版本 / 教学 / 设置」，窗内左上角圆角「←」逐级返回，中央改为「休闲娱乐 / WRC 赛事」双大卡片再进入赛道选择，并移除窗内按键提示栏；教学弹窗新增第 2 页真实电脑端键鼠操作表。' },
+              { label: '画质与性能', text: '明确 sRGB 输出色彩空间、启动后正式应用画质设置、DPR 上限 2x（默认 1.25x）；火花/烟雾/轮胎印改用活跃对象池 O(1) 交换移除；新增后台切页暂停与回前台时间基准重置，横竖屏尺寸变化合并至 rAF 处理。' },
+              { label: '护栏与联机', text: '保留护栏接触容差 0.35 m 以消除保守碰撞盒导致的提前剐蹭感；加固 lan_server.py 自动识别「汽车网页小游戏.html」、支持 URL 中文解码、commonpath 边界防穿越与标准 HEAD 空正文。' }
+            ]
+          }
+        ];
+        window.__VERSION_HISTORY__ = VERSION_HISTORY;
+
+        const modeSelectView = document.getElementById('mode-select-view');
+        const mapSelectView = document.getElementById('map-select-view');
+        const versionLatestView = document.getElementById('version-latest-view');
+        const versionHistoryView = document.getElementById('version-history-view');
+        const versionDetailView = document.getElementById('version-detail-view');
+        const startStepBadge = document.getElementById('start-step-badge');
+        const mapStepTitle = document.getElementById('map-step-title');
+        const mapStepCount = document.getElementById('map-step-count');
+
+        let startOverlayStep = 'mode'; // 'mode' | 'map' | 'version' | 'history' | 'version-detail'
+        let prevStartStep = 'mode';
+        let selectedVersionCode = VERSION_HISTORY[0].version;
+
+        function renderVersionChanges(listEl, entry) {
+          if (!listEl || !entry) return;
+          listEl.innerHTML = '';
+          (entry.changes || []).forEach((c) => {
+            const item = document.createElement('div');
+            item.className = 'ver-item';
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'ver-item-title';
+            const lbl = document.createElement('span');
+            lbl.textContent = c.label || '更新内容';
+            const verTag = document.createElement('span');
+            verTag.className = 'ver-item-stage';
+            verTag.textContent = `v${entry.version}`;
+            titleDiv.appendChild(lbl);
+            titleDiv.appendChild(verTag);
+            const p = document.createElement('p');
+            p.textContent = c.text || '';
+            item.appendChild(titleDiv);
+            item.appendChild(p);
+            listEl.appendChild(item);
+          });
+        }
+
+        function renderVersionLatest() {
+          const latest = VERSION_HISTORY[0];
+          if (!latest) return;
+          const tEl = document.getElementById('ver-latest-title');
+          const bEl = document.getElementById('ver-latest-badge');
+          const dEl = document.getElementById('ver-latest-date');
+          if (tEl) tEl.textContent = latest.title || `v${latest.version}`;
+          if (bEl) bEl.textContent = `v${latest.version} · ${latest.tag || '当前版本'}`;
+          if (dEl) dEl.textContent = latest.date || '';
+          renderVersionChanges(document.getElementById('ver-latest-list'), latest);
+        }
+
+        function renderVersionHistoryList() {
+          const listEl = document.getElementById('ver-history-list');
+          const cntEl = document.getElementById('ver-history-count');
+          if (cntEl) cntEl.textContent = `共 ${VERSION_HISTORY.length} 个版本`;
+          if (!listEl) return;
+          listEl.innerHTML = '';
+          VERSION_HISTORY.forEach((entry) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'ver-num-card';
+            btn.dataset.version = entry.version;
+            const left = document.createElement('div');
+            left.className = 'ver-num-left';
+            const code = document.createElement('div');
+            code.className = 'ver-num-code';
+            code.textContent = `v${entry.version}`;
+            const sub = document.createElement('div');
+            sub.className = 'ver-num-sub';
+            sub.textContent = `${entry.tag || '历史版本'} · ${entry.date || ''}`;
+            left.appendChild(code);
+            left.appendChild(sub);
+            const right = document.createElement('div');
+            right.className = 'ver-num-right';
+            right.textContent = '查看修改 →';
+            btn.appendChild(left);
+            btn.appendChild(right);
+            btn.addEventListener('click', () => {
+              selectedVersionCode = entry.version;
+              setStartOverlayStep('version-detail');
+            });
+            listEl.appendChild(btn);
+          });
+        }
+
+        function renderVersionDetail(verCode) {
+          const entry = VERSION_HISTORY.find(e => e.version === verCode) || VERSION_HISTORY[0];
+          if (!entry) return;
+          const tEl = document.getElementById('ver-detail-title');
+          const bEl = document.getElementById('ver-detail-badge');
+          const dEl = document.getElementById('ver-detail-date');
+          if (tEl) tEl.textContent = `v${entry.version} · ${entry.title || '更新详情'}`;
+          if (bEl) bEl.textContent = entry.tag || '版本记录';
+          if (dEl) dEl.textContent = entry.date || '';
+          renderVersionChanges(document.getElementById('ver-detail-list'), entry);
+        }
+
+        function setStartOverlayStep(step) {
+          const valid = ['mode', 'map', 'version', 'history', 'version-detail'].includes(step) ? step : 'mode';
+          if ((valid === 'version') && (startOverlayStep === 'mode' || startOverlayStep === 'map')) {
+            prevStartStep = startOverlayStep;
+          }
+          startOverlayStep = valid;
+          if (modeSelectView) modeSelectView.classList.toggle('start-step-hidden', startOverlayStep !== 'mode');
+          if (mapSelectView) mapSelectView.classList.toggle('start-step-hidden', startOverlayStep !== 'map');
+          if (versionLatestView) versionLatestView.classList.toggle('start-step-hidden', startOverlayStep !== 'version');
+          if (versionHistoryView) versionHistoryView.classList.toggle('start-step-hidden', startOverlayStep !== 'history');
+          if (versionDetailView) versionDetailView.classList.toggle('start-step-hidden', startOverlayStep !== 'version-detail');
+
+          if (startOverlayStep === 'version') renderVersionLatest();
+          else if (startOverlayStep === 'history') renderVersionHistoryList();
+          else if (startOverlayStep === 'version-detail') renderVersionDetail(selectedVersionCode);
+
+          if (startStepBadge) {
+            if (startOverlayStep === 'map') startStepBadge.textContent = gameMode === 'wrc' ? 'WRC 赛事 · 选赛道' : '休闲娱乐 · 选赛道';
+            else if (startOverlayStep === 'version') startStepBadge.textContent = `版本信息 · v${VERSION_HISTORY[0].version}`;
+            else if (startOverlayStep === 'history') startStepBadge.textContent = '历史版本 · 选择版本号';
+            else if (startOverlayStep === 'version-detail') startStepBadge.textContent = `更新详情 · v${selectedVersionCode}`;
+            else startStepBadge.textContent = '选择模式 · WRC 3D';
+          }
+          if (mapStepTitle) mapStepTitle.textContent = gameMode === 'wrc' ? 'WRC 赛事 · 选择赛道' : '休闲娱乐 · 选择赛道';
+          if (mapStepCount) mapStepCount.textContent = gameMode === 'wrc' ? '7 张地图' : '8 张地图';
+        }
+        window.__SET_START_STEP__ = setStartOverlayStep;
+
         const btnRegNormal = document.getElementById('btn-reg-normal');
         const btnRegWrc = document.getElementById('btn-reg-wrc');
-        if (btnRegNormal) btnRegNormal.addEventListener('click', () => setGameMode('casual'));
-        if (btnRegWrc) btnRegWrc.addEventListener('click', () => setGameMode('wrc'));
+        if (btnRegNormal) btnRegNormal.addEventListener('click', () => { setGameMode('casual'); setStartOverlayStep('map'); });
+        if (btnRegWrc) btnRegWrc.addEventListener('click', () => { setGameMode('wrc'); setStartOverlayStep('map'); });
 
         document.querySelectorAll('#set-len-pills .opt-pill, #endurance-len-pills .endurance-len-btn').forEach((btn) => {
           btn.addEventListener('click', () => setRaceLength(btn.dataset.len));
@@ -8687,6 +9434,9 @@ global.THREE=__THREE;
         document.querySelectorAll('#set-spin-pills .opt-pill').forEach((btn) => {
           btn.addEventListener('click', () => setSpinMode(btn.dataset.spin));
         });
+        document.querySelectorAll('#set-cs-pills .opt-pill').forEach((btn) => {
+          btn.addEventListener('click', () => setCounterSteer(btn.dataset.cs));
+        });
         const bindShiftTouch = (id, fn) => {
           const el = document.getElementById(id);
           if (!el) return;
@@ -8749,6 +9499,7 @@ global.THREE=__THREE;
           if (tutorialOverlay) tutorialOverlay.classList.add('hidden');
         }
         function enterModeSelectorFromLanding() {
+          if (typeof setStartOverlayStep === 'function') setStartOverlayStep('mode');
           initAudio();
           if (landingScreen) landingScreen.classList.add('hidden');
           if (elStartOverlay) elStartOverlay.classList.remove('hidden');
@@ -8770,7 +9521,82 @@ global.THREE=__THREE;
         if (btnLandingStart) btnLandingStart.addEventListener('click', enterModeSelectorFromLanding);
         if (btnLandingTut) btnLandingTut.addEventListener('click', openTutorial);
         if (btnLandingSet) btnLandingSet.addEventListener('click', openSettings);
-        if (btnBackLanding) btnBackLanding.addEventListener('click', showLandingScreen);
+        const btnStartVersion = document.getElementById('btn-start-version');
+        const btnViewHistory = document.getElementById('btn-view-history');
+        const btnBackLatest = document.getElementById('btn-back-latest');
+        const btnDetailBackList = document.getElementById('btn-detail-back-list');
+        if (btnBackLanding) btnBackLanding.addEventListener('click', () => {
+          if (startOverlayStep === 'version-detail') { setStartOverlayStep('history'); return; }
+          if (startOverlayStep === 'history') { setStartOverlayStep('version'); return; }
+          if (startOverlayStep === 'version') { setStartOverlayStep(prevStartStep); return; }
+          if (startOverlayStep === 'map') { setStartOverlayStep('mode'); return; }
+          showLandingScreen();
+        });
+        if (btnStartVersion) btnStartVersion.addEventListener('click', () => {
+          if (startOverlayStep === 'version' || startOverlayStep === 'history' || startOverlayStep === 'version-detail') {
+            setStartOverlayStep(prevStartStep);
+            return;
+          }
+          setStartOverlayStep('version');
+        });
+        if (btnViewHistory) btnViewHistory.addEventListener('click', () => setStartOverlayStep('history'));
+        if (btnBackLatest) btnBackLatest.addEventListener('click', () => setStartOverlayStep('version'));
+        if (btnDetailBackList) btnDetailBackList.addEventListener('click', () => setStartOverlayStep('history'));
+        renderVersionLatest();
+        if (btnTutClose) btnTutClose.addEventListener('click', closeTutorial);
+        if (btnTutDone) btnTutDone.addEventListener('click', closeTutorial);
+        if (tutorialOverlay) tutorialOverlay.addEventListener('click', (e) => {
+          if (e.target === tutorialOverlay) closeTutorial();
+        });
+        if (btnTutDriftpad) btnTutDriftpad.addEventListener('click', () => {
+          initAudio();
+          closeTutorial();
+          if (landingScreen) landingScreen.classList.add('hidden');
+          if (elStartOverlay) elStartOverlay.classList.add('hidden');
+          if (typeof setGameMode === 'function') setGameMode('casual');
+          loadStage(11);
+          startNewRace();
+        });
+
+        const btnStartTut = document.getElementById('btn-start-tutorial');
+        const btnStartSetTop = document.getElementById('btn-start-settings-top');
+        if (btnStartVersion) btnStartVersion.addEventListener('click', () => {
+          if (startOverlayStep === 'version' || startOverlayStep === 'history') { setStartOverlayStep(prevStartStep); return; }
+          setStartOverlayStep('version');
+        });
+        if (btnViewHistory) btnViewHistory.addEventListener('click', () => setStartOverlayStep('history'));
+        if (btnBackLatest) btnBackLatest.addEventListener('click', () => setStartOverlayStep('version'));
+        if (btnStartTut) btnStartTut.addEventListener('click', openTutorial);
+        if (btnStartSetTop) btnStartSetTop.addEventListener('click', openSettings);
+
+        // Tutorial 2-page switcher
+        let tutPage = 1;
+        function setTutorialPage(p) {
+          tutPage = p === 2 ? 2 : 1;
+          const p1 = document.getElementById('tut-page-1');
+          const p2 = document.getElementById('tut-page-2');
+          const t1 = document.getElementById('tut-tab-1');
+          const t2 = document.getElementById('tut-tab-2');
+          const ind = document.getElementById('tut-page-ind');
+          const prev = document.getElementById('btn-tut-prev');
+          const next = document.getElementById('btn-tut-next');
+          if (p1) p1.classList.toggle('active', tutPage === 1);
+          if (p2) p2.classList.toggle('active', tutPage === 2);
+          if (t1) t1.classList.toggle('active', tutPage === 1);
+          if (t2) t2.classList.toggle('active', tutPage === 2);
+          if (ind) ind.textContent = `${tutPage} / 2`;
+          if (prev) prev.disabled = (tutPage === 1);
+          if (next) next.disabled = (tutPage === 2);
+        }
+        const tTab1 = document.getElementById('tut-tab-1');
+        const tTab2 = document.getElementById('tut-tab-2');
+        const tPrev = document.getElementById('btn-tut-prev');
+        const tNext = document.getElementById('btn-tut-next');
+        if (tTab1) tTab1.addEventListener('click', () => setTutorialPage(1));
+        if (tTab2) tTab2.addEventListener('click', () => setTutorialPage(2));
+        if (tPrev) tPrev.addEventListener('click', () => setTutorialPage(1));
+        if (tNext) tNext.addEventListener('click', () => setTutorialPage(2));
+        setTutorialPage(1);
         if (btnTutClose) btnTutClose.addEventListener('click', closeTutorial);
         if (btnTutDone) btnTutDone.addEventListener('click', closeTutorial);
         if (tutorialOverlay) tutorialOverlay.addEventListener('click', (e) => {
