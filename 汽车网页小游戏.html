@@ -2758,7 +2758,7 @@
       <div id="version-latest-view" class="start-step-hidden">
         <div class="ver-panel-head">
           <h1 id="ver-latest-title" style="margin:0;font-size:21px;">最新版本</h1>
-          <span class="ver-tag-pill" id="ver-latest-badge">v0.1.0</span>
+          <span class="ver-tag-pill" id="ver-latest-badge">v0.1.1</span>
           <span class="ver-date-pill" id="ver-latest-date"></span>
         </div>
         <div class="ver-list" id="ver-latest-list"></div>
@@ -4300,6 +4300,8 @@ global.THREE=__THREE;
         longAcc: 0,
         latAcc: 0,
         weightTransferRatio: 0,
+        latWeightTransferRatio: 0,
+        fzWheels: [3139, 3139, 3139, 3139],
         alphaF: 0,
         alphaR: 0
       };
@@ -6955,7 +6957,7 @@ global.THREE=__THREE;
         if (isDriftPadMode) {
           car.x = 0; car.z = 0; car.y = 0; car.yaw = 0;
           car.vx = 0; car.vz = 0; car.vy = 0; car.speed = 0; car.forwardSpeed = 0; car.lateralSpeed = 0;
-          car.steerAngle = 0; car.slipAngleDeg = 0; car.isSpinningOut = false; car.isSpinStalled = false; car.spinState = 'none'; car.spinOutTime = 0; car.spinStallTimer = 0; car.spinRelaunchTimer = 0; car.spinGraceTimer = 0; car.spinDecelDir = 1; car.prevSteerIn = 0; car.smoothSteer = 0; car.flickMemDir = 0; car.flickMemTimer = 0; car.inertiaKickCooldown = 0; car.prevHandbrake = 0; car.inertiaDriftTimer = 0; car.inertiaToastCooldown = 0; car.csAssist = 0; car.longAcc = 0; car.latAcc = 0; car.weightTransferRatio = 0; car.alphaF = 0; car.alphaR = 0; car.roll = 0; car.pitch = 0; car.airborne = false;
+          car.steerAngle = 0; car.slipAngleDeg = 0; car.isSpinningOut = false; car.isSpinStalled = false; car.spinState = 'none'; car.spinOutTime = 0; car.spinStallTimer = 0; car.spinRelaunchTimer = 0; car.spinGraceTimer = 0; car.spinDecelDir = 1; car.prevSteerIn = 0; car.smoothSteer = 0; car.flickMemDir = 0; car.flickMemTimer = 0; car.inertiaKickCooldown = 0; car.prevHandbrake = 0; car.inertiaDriftTimer = 0; car.inertiaToastCooldown = 0; car.csAssist = 0; car.longAcc = 0; car.latAcc = 0; car.weightTransferRatio = 0; car.latWeightTransferRatio = 0; car.fzWheels = [3324, 3324, 2955, 2955]; car.alphaF = 0; car.alphaR = 0; car.roll = 0; car.pitch = 0; car.airborne = false;
           syncCarMesh(); return;
         }
         if (isArenaMode) {
@@ -6999,6 +7001,8 @@ global.THREE=__THREE;
         car.longAcc = 0;
         car.latAcc = 0;
         car.weightTransferRatio = 0;
+        car.latWeightTransferRatio = 0;
+        car.fzWheels = [3324, 3324, 2955, 2955];
         car.alphaF = 0;
         car.alphaR = 0;
         carAirY = 0; carVy = 0; carSuspDip = 0; carPrevGroundY = car.y; smoothedRiseVel = 0;
@@ -7252,28 +7256,38 @@ global.THREE=__THREE;
           car.flickMemTimer = 0;
         }
 
-        const csStrength = userSettings.counterSteer === 'strong' ? 0.78 : (userSettings.counterSteer === 'off' ? 0 : 0.42);
+        const csStrength = userSettings.counterSteer === 'strong' ? 0.72 : (userSettings.counterSteer === 'off' ? 0 : 0.40);
         const curSlipRadEarly = (speedAbs > 3.5 && Math.abs(vFwd) > 0.5) ? Math.atan2(vLat, Math.max(2.0, Math.abs(vFwd))) : 0;
-        const canAutoCs = csStrength > 0 && !isBumperHitEarly && (car.hitGraceTimer || 0) <= 0 && !spinLockedEarly && vFwd > 6.94 && absSlipEarly > 6.0;
+        const canAutoCs = csStrength > 0 && !isBumperHitEarly && (car.hitGraceTimer || 0) <= 0 && !spinLockedEarly && vFwd > 6.94 && absSlipEarly > 8.5;
         if (canAutoCs) {
-          // Smoothstep ramp from 6° to 15° eliminates threshold jitter
-          const csT = Math.max(0, Math.min(1, (absSlipEarly - 6.0) / 9.0));
+          // Pure gripping turns (<8.5°) stay 100% untouched; smoothstep ramps gently into full balance by 20°
+          const csT = Math.max(0, Math.min(1, (absSlipEarly - 8.5) / 11.5));
           const csRamp = csT * csT * (3 - 2 * csT);
-          let rawCs = Math.max(-1, Math.min(1, curSlipRadEarly * 1.55 * csStrength * csRamp));
-          // Blend gently when player is already counter-steering manually so we never double-stack & snap straight
-          if (steerEff * rawCs > 0.05) {
-            rawCs *= Math.max(0.28, 1.0 - Math.abs(steerEff) * 0.65);
+          // PD-style counter-steer: slip angle catches the slide, opposite yaw-rate term damps exit wobble
+          const pTerm = curSlipRadEarly * 1.48;
+          const dTerm = -car.yawVel * 0.16;
+          // Slightly soften counter-steer when the tail is already swinging back straight to prevent tank-slappers
+          const recovering = (curSlipRadEarly * car.yawVel) > 0.08;
+          const recoverScale = recovering ? 0.62 : 1.0;
+          let rawCs = Math.max(-0.95, Math.min(0.95, (pTerm + dTerm) * csStrength * csRamp * recoverScale));
+          // Smart blend with manual steering so player stays in command without double-stacking counter-steer
+          if (steerEff * rawCs > 0.04) {
+            rawCs *= Math.max(0.22, 1.0 - Math.abs(steerEff) * 0.72);
+          } else if (steerEff * rawCs < -0.04 && absSlipEarly < 28) {
+            // Respect intentional hold-drift steering inside moderate angles while still softening snaps
+            rawCs *= 0.80;
           }
-          car.csAssist = (car.csAssist || 0) + (rawCs - (car.csAssist || 0)) * (1 - Math.exp(-9.5 * dt));
+          const csRate = recovering ? 13.5 : 11.5;
+          car.csAssist = (car.csAssist || 0) + (rawCs - (car.csAssist || 0)) * (1 - Math.exp(-csRate * dt));
         } else {
-          car.csAssist = (car.csAssist || 0) * Math.exp(-11.0 * dt);
+          car.csAssist = (car.csAssist || 0) * Math.exp(-13.5 * dt);
           if (Math.abs(car.csAssist) < 0.001) car.csAssist = 0;
         }
 
         const effectiveSteerCurve = Math.max(-1.05, Math.min(1.05, steerCurve + (car.csAssist || 0)));
-        const visualSteerCurve = Math.max(-1.05, Math.min(1.05, steerCurve + (car.csAssist || 0) * 0.90));
+        const visualSteerCurve = Math.max(-1.05, Math.min(1.05, steerCurve + (car.csAssist || 0) * 0.92));
         const targetSteer = visualSteerCurve * maxSteer;
-        const steerResp = 14.0 - highSpdFade * 3.8;
+        const steerResp = 14.5 - highSpdFade * 3.6;
         car.steerAngle += (targetSteer - car.steerAngle) * (1 - Math.exp(-steerResp * dt));
 
         // Active garage tuning stats (Tire mu, Engine power, Suspension feel)
@@ -7487,7 +7501,7 @@ global.THREE=__THREE;
         vFwd = vFwd + (projFwd - vFwd) * slipTransfer;
         vLat = vLat + (projLat - vLat) * slipTransfer;
 
-        // Dynamic Weight-Transfer + Simplified Pacejka Magic Formula Tire Model (2-substep bicycle solver)
+        // 4-Wheel Independent Dynamic Load Transfer (Long + Lat) + Pacejka Tire Model + Full Friction Circle (2-substep)
         const baseLatGrip = 8.4 * Math.pow(effMu, 1.85);
         let targetLatGrip = baseLatGrip;
         const usePacejkaModel = !isBumperHitEarly && car.spinState !== 'decel' && car.spinState !== 'relaunch' && !spinOutActive && vFwd > 2.2;
@@ -7498,78 +7512,130 @@ global.THREE=__THREE;
           const lf = 1.20;
           const lr = 1.35;
           const wheelBase = lf + lr;
+          const halfTrackF = 0.78;
+          const halfTrackR = 0.79;
           const hCG = 0.50;
           const Iz = 2150;
+
           const FzFStatic = massKg * grav * (lr / wheelBase);
           const FzRStatic = massKg * grav * (lf / wheelBase);
+          const FzFNomW = FzFStatic * 0.5;
+          const FzRNomW = FzRStatic * 0.5;
+
+          // 1) Dynamic longitudinal load transfer (braking/lift-off shifts forward, throttle shifts rearward)
           const dFzLong = Math.max(-0.42 * FzFStatic, Math.min(0.42 * FzRStatic, (massKg * (car.longAcc || 0) * hCG) / wheelBase));
-          // Braking / lift-off (longAcc < 0) shifts load forward -> front bites, rear lightens naturally
           const FzF = Math.max(0.24 * FzFStatic, FzFStatic - dFzLong);
           const FzR = Math.max(0.20 * FzRStatic, FzRStatic + dFzLong);
           car.weightTransferRatio = Math.max(-1, Math.min(1, -dFzLong / (0.42 * FzFStatic)));
 
-          // Suspension stiffness scales tire cornering stiffness slightly (soft = forgiving, stiff = sharp)
+          // 2) Suspension stiffness & anti-roll distribution (scales tire stiffness + lateral transfer balance)
           const suspStiff = activeSusp && typeof activeSusp.rollScale === 'number'
             ? Math.max(0.90, Math.min(1.16, 1.16 - (activeSusp.rollScale - 0.85) * 0.35))
             : 1.0;
+          const frontRollBias = 0.54;
+          const rearRollBias = 0.46;
 
-          // Rear friction circle budget: handbrake locks rear longitudinal slip; throttle mid-slide consumes rear grip
-          const slipRatioNow = Math.min(1, Math.abs(car.slipAngleDeg || 0) / 30);
-          let rearGripBudget = 1.0;
+          // 3) Dynamic lateral load transfer from car.latAcc (loads outside wheels, unloads inside wheels)
+          const curLatAcc = car.latAcc || 0;
+          const dFzLatF = Math.max(-0.42 * FzF, Math.min(0.42 * FzF, (massKg * curLatAcc * hCG / (halfTrackF * 2)) * frontRollBias));
+          const dFzLatR = Math.max(-0.42 * FzR, Math.min(0.42 * FzR, (massKg * curLatAcc * hCG / (halfTrackR * 2)) * rearRollBias));
+          // In right-handed basis (+latAcc pushes toward +right), opposite side absorbs the transfer
+          const FzFL = Math.max(0.16 * FzFNomW, FzFNomW - dFzLong * 0.5 - dFzLatF);
+          const FzFR = Math.max(0.16 * FzFNomW, FzFNomW - dFzLong * 0.5 + dFzLatF);
+          const FzRL = Math.max(0.14 * FzRNomW, FzRNomW + dFzLong * 0.5 - dFzLatR);
+          const FzRR = Math.max(0.14 * FzRNomW, FzRNomW + dFzLong * 0.5 + dFzLatR);
+          car.fzWheels = [FzFL, FzFR, FzRL, FzRR];
+          car.latWeightTransferRatio = Math.max(-1, Math.min(1, (dFzLatF + dFzLatR) / (0.42 * (FzFStatic + FzRStatic) * 0.5)));
+
+          // Tire load sensitivity: overloaded outside wheel loses slight peak mu -> authentic cornering limit
+          const loadMu = (fz, fzNom) => effMu * Math.max(0.76, Math.min(1.10, 1.0 - 0.14 * (fz / fzNom - 1.0)));
+
+          // 4) Per-wheel longitudinal force Fx demand (WRC AWD drive split + brake bias + handbrake rear lock)
+          const fxTotal = massKg * (car.longAcc || 0);
+          let fxFL = 0, fxFR = 0, fxRL = 0, fxRR = 0;
+          if (fxTotal >= 0) {
+            // AWD torque split: 42% front / 58% rear
+            fxFL = fxFR = fxTotal * 0.21;
+            fxRL = fxRR = fxTotal * 0.29;
+          } else {
+            // Brake bias: 64% front / 36% rear
+            fxFL = fxFR = fxTotal * 0.32;
+            fxRL = fxRR = fxTotal * 0.18;
+          }
           if (handbrake) {
-            rearGripBudget = 0.44;
-          } else if (throttle > 0.25 && slipRatioNow > 0.16) {
-            rearGripBudget = 0.86 - 0.18 * slipRatioNow;
-          } else if ((car.inertiaDriftTimer || 0) > 0 && !handbrake) {
-            const inertiaT = Math.min(1, car.inertiaDriftTimer / 0.55);
-            rearGripBudget = 1.0 - 0.16 * inertiaT;
+            // Rear hydraulic handbrake locks rear wheels longitudinally along friction circle
+            fxRL = -0.84 * loadMu(FzRL, FzRNomW) * FzRL;
+            fxRR = -0.84 * loadMu(FzRR, FzRNomW) * FzRR;
           }
 
           const Bf = 8.4 * suspStiff;
           const Cf = 1.38;
-          const Df = FzF * effMu * 1.14;
           const Br = 7.6 * suspStiff;
           const Cr = 1.42;
-          const Dr = FzR * effMu * rearGripBudget;
+          const inertiaFactor = ((car.inertiaDriftTimer || 0) > 0 && !handbrake) ? (1.0 - 0.12 * Math.min(1, car.inertiaDriftTimer / 0.55)) : 1.0;
+
           const steerRad = Math.max(-0.55, Math.min(0.55, effectiveSteerCurve * maxSteer));
           const cosSteer = Math.cos(steerRad);
           const subSteps = 2;
           const subDt = dt / subSteps;
           let sumLatAcc = 0;
 
+          // Helper: Pacejka Magic Formula lateral force capped by exact combined-slip friction circle sqrt(Fx^2 + Fy^2) <= Fmax
+          const evalWheelFy = (fz, fzNom, alpha, B, C, fx, axleScale, isRearLocked) => {
+            const Fmax = fz * loadMu(fz, fzNom) * axleScale;
+            const fyRaw = -Fmax * Math.sin(C * Math.atan(B * alpha));
+            const fxClamped = Math.max(-0.95 * Fmax, Math.min(0.95 * Fmax, fx));
+            let fyCap = Math.sqrt(Math.max(0, Fmax * Fmax - fxClamped * fxClamped));
+            if (isRearLocked) fyCap = Math.max(fyCap, Fmax * 0.34);
+            if (Math.abs(fyRaw) > fyCap) return Math.sign(fyRaw) * fyCap;
+            return fyRaw;
+          };
+
           for (let s = 0; s < subSteps; s++) {
-            const vDen = Math.max(2.6, Math.abs(vFwd));
-            const alphaF = Math.atan2(vLat + car.yawVel * lf, vDen) - steerRad;
-            const alphaR = Math.atan2(vLat - car.yawVel * lr, vDen);
-            car.alphaF = alphaF;
-            car.alphaR = alphaR;
+            const vLatF = vLat + car.yawVel * lf;
+            const vLatR = vLat - car.yawVel * lr;
+            const vFwdFL = Math.max(2.6, Math.abs(vFwd - car.yawVel * halfTrackF));
+            const vFwdFR = Math.max(2.6, Math.abs(vFwd + car.yawVel * halfTrackF));
+            const vFwdRL = Math.max(2.6, Math.abs(vFwd - car.yawVel * halfTrackR));
+            const vFwdRR = Math.max(2.6, Math.abs(vFwd + car.yawVel * halfTrackR));
 
-            const FyF = -Df * Math.sin(Cf * Math.atan(Bf * alphaF));
-            const FyR = -Dr * Math.sin(Cr * Math.atan(Br * alphaR));
+            const alphaFL = Math.atan2(vLatF, vFwdFL) - steerRad;
+            const alphaFR = Math.atan2(vLatF, vFwdFR) - steerRad;
+            const alphaRL = Math.atan2(vLatR, vFwdRL);
+            const alphaRR = Math.atan2(vLatR, vFwdRR);
+            car.alphaF = (alphaFL + alphaFR) * 0.5;
+            car.alphaR = (alphaRL + alphaRR) * 0.5;
 
-            // Tire lateral force + centripetal term (in right-handed basis where +yawVel rotates nose toward +right)
+            const FyFL = evalWheelFy(FzFL, FzFNomW, alphaFL, Bf, Cf, fxFL, 1.15, false);
+            const FyFR = evalWheelFy(FzFR, FzFNomW, alphaFR, Bf, Cf, fxFR, 1.15, false);
+            const FyRL = evalWheelFy(FzRL, FzRNomW, alphaRL, Br, Cr, fxRL, inertiaFactor, handbrake > 0);
+            const FyRR = evalWheelFy(FzRR, FzRNomW, alphaRR, Br, Cr, fxRR, inertiaFactor, handbrake > 0);
+
+            const FyF = FyFL + FyFR;
+            const FyR = FyRL + FyRR;
+
+            // Tire lateral force + centripetal term (right-handed basis: +yawVel rotates nose toward +right)
             const tireLatAcc = (FyF * cosSteer + FyR) / massKg;
             const dvLat = tireLatAcc - car.yawVel * vFwd * 0.22;
             const yawAcc = (lf * FyF * cosSteer - lr * FyR) / Iz;
 
             vLat += dvLat * subDt;
             car.yawVel += yawAcc * subDt * 0.68;
-            // Gentle safety damping only at extreme angular speeds so arcade controllability stays crisp
             car.yawVel = Math.max(-4.5, Math.min(4.5, car.yawVel));
             sumLatAcc += tireLatAcc;
           }
           const avgLatAcc = sumLatAcc / subSteps;
           car.latAcc = (car.latAcc || 0) + (Math.max(-18, Math.min(18, avgLatAcc)) - (car.latAcc || 0)) * (1 - Math.exp(-12.0 * dt));
 
-          // Keep subtle stabilization at near-zero steering when completely straightened out
           if (Math.abs(steerEff) < 0.04 && Math.abs(vLat) < 0.6 && !handbrake) {
             vLat *= Math.exp(-6.0 * dt);
           }
-          // Derive equivalent lateral grip metric for existing HUD/audio/effects
-          targetLatGrip = handbrake ? (1.65 * Math.pow(effMu, 1.65)) : Math.max(1.8, baseLatGrip * rearGripBudget * (1 - 0.35 * slipRatioNow));
+          const slipRatioNow = Math.min(1, Math.abs(car.slipAngleDeg || 0) / 30);
+          targetLatGrip = handbrake ? (1.65 * Math.pow(effMu, 1.65)) : Math.max(1.8, baseLatGrip * inertiaFactor * (1 - 0.35 * slipRatioNow));
         } else {
           car.latAcc = (car.latAcc || 0) * Math.exp(-10.0 * dt);
           car.weightTransferRatio = (car.weightTransferRatio || 0) * Math.exp(-8.0 * dt);
+          car.latWeightTransferRatio = (car.latWeightTransferRatio || 0) * Math.exp(-8.0 * dt);
           car.alphaF = 0;
           car.alphaR = 0;
           if (handbrake) {
@@ -9300,8 +9366,19 @@ global.THREE=__THREE;
         // Data-driven version log (prepend new releases at index 0)
         const VERSION_HISTORY = [
           {
+            version: '0.1.1',
+            tag: '当前版本 · 物理与手感更新',
+            date: '2026-12-28',
+            title: '四轮独立载荷转移与 Pacejka 轮胎物理',
+            changes: [
+              { label: '四轮物理升级', text: '升级为 2 次子步求解的四轮独立（FL/FR/RL/RR）纵向 + 横向动态载荷转移模型，加入轮胎载荷敏感度（载重增大峰值 μ 略降）与逐轮完整组合滑移摩擦圆 √(Fx²+Fy²)≤Fmax（AWD 42/58 分配、64/36 刹车偏置与手刹后轮锁止）。' },
+              { label: '反打与漂移手感', text: '自动反打方向升级为 PD 速率感知辅助：8.5°→20° smoothstep 渐入（正常抓地过弯不干预），加入偏航角速度阻尼并在回正阶段自动柔和衰减以消除出弯摆头；配合非对称键盘转向平滑、0.42s 跨中心钟摆甩尾记忆与手刹→动力漂移无缝衔接。' },
+              { label: '姿态与问题修复', text: '车身俯仰与侧倾改为由真实纵向/横向加速度驱动，刹车点头、加速抬头、过弯侧倾更自然；修复右上角「版本」按钮及历史版本按钮重复绑定点击事件导致无法打开界面的问题。' }
+            ]
+          },
+          {
             version: '0.1.0',
-            tag: '当前版本 · 首发版本',
+            tag: '首发版本',
             date: '2026-12-27',
             title: '首个正式版本',
             changes: [
